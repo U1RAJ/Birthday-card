@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For Gracy 🤍</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Cursive font for signature -->
+  <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background:
+        radial-gradient(circle at top, rgba(255, 200, 140, 0.25), transparent 60%),
+        linear-gradient(180deg, #1a1208, #070503);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Segoe UI', sans-serif;
+      color: #f5e6cf;
+      overflow: hidden;
+    }
+
+    /* ambient candle glow */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      background: radial-gradient(circle, rgba(255,170,90,0.18), transparent 65%);
+      animation: flicker 6s infinite ease-in-out;
+      pointer-events: none;
+    }
+
+    .card {
+      background: rgba(40, 25, 10, 0.55);
+      backdrop-filter: blur(10px);
+      border-radius: 24px;
+      padding: 38px 32px;
+      width: 340px;
+      text-align: center;
+      box-shadow:
+        0 0 35px rgba(255, 180, 90, 0.18),
+        0 30px 60px rgba(0,0,0,0.7);
+      cursor: pointer;
+      animation: cardFlicker 5s infinite ease-in-out;
+    }
+
+    h1 {
+      font-size: 26px;
+      margin-bottom: 10px;
+      color: #ffd8a8;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      opacity: 0.85;
+      margin-bottom: 22px;
+    }
+
+    .tap {
+      font-size: 13px;
+      opacity: 0.7;
+    }
+
+    .letter {
+      display: none;
+      margin-top: 28px;
+      text-align: left;
+      font-size: 14.5px;
+      line-height: 1.75;
+      white-space: pre-line;
+      min-height: 190px;
+    }
+
+    .cursor {
+      display: inline-block;
+      width: 6px;
+      height: 16px;
+      background: #ffd8a8;
+      margin-left: 3px;
+      animation: blink 1s infinite;
+    }
+
+    .signature {
+      margin-top: 20px;
+      font-family: 'Allura', cursive;
+      font-size: 26px;
+      opacity: 0;
+      text-align: right;
+      color: #f0d2a0;
+      transition: opacity 2.8s ease;
+    }
+
+    .signature.show {
+      opacity: 0.85;
+    }
+
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    @keyframes flicker {
+      0% { opacity: 0.18; transform: scale(1); }
+      25% { opacity: 0.22; transform: scale(1.02); }
+      50% { opacity: 0.16; transform: scale(0.98); }
+      75% { opacity: 0.24; transform: scale(1.03); }
+      100% { opacity: 0.18; transform: scale(1); }
+    }
+
+    @keyframes cardFlicker {
+      0% { box-shadow: 0 0 35px rgba(255,180,90,0.18), 0 30px 60px rgba(0,0,0,0.7); }
+      50% { box-shadow: 0 0 45px rgba(255,180,90,0.25), 0 30px 60px rgba(0,0,0,0.7); }
+      100% { box-shadow: 0 0 35px rgba(255,180,90,0.18), 0 30px 60px rgba(0,0,0,0.7); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Soft background music -->
+  <audio id="bgMusic" loop>
+    <source src="https://cdn.pixabay.com/audio/2022/11/21/audio_9a8c9fa2c4.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="card" onclick="startExperience()">
+    <h1>Happy Birthday, Gracy 🎂</h1>
+
+    <div class="subtitle">
+      Some people quietly become important to us.
+    </div>
+
+    <div class="tap" id="tapText">
+      Tap once. Take your time 🤍
+    </div>
+
+    <div class="letter" id="letter">
+      <span id="typedText"></span><span class="cursor"></span>
+      <div class="signature" id="signature">— Yuvan</div>
+    </div>
+  </div>
+
+  <script>
+    const letterText = `Gracy,
+
+You’re one of those people who feels safe to be around.
+The kind who makes moments softer
+just by being there.
+
+I don’t always say things out loud,
+but you matter more than you probably realize.
+
+I hope today reminds you
+how special you are —
+not just today, but always.
+
+🤍`;
+
+    let index = 0;
+    let started = false;
+
+    function startExperience() {
+      if (started) return;
+      started = true;
+
+      document.getElementById("tapText").style.display = "none";
+      document.getElementById("letter").style.display = "block";
+
+      const music = document.getElementById("bgMusic");
+      music.volume = 0.22;
+      music.play();
+
+      typeLetter();
+    }
+
+    function typeLetter() {
+      if (index < letterText.length) {
+        document.getElementById("typedText").textContent += letterText.charAt(index);
+        index++;
+        setTimeout(typeLetter, 45);
+      } else {
+        document.querySelector(".cursor").style.display = "none";
+        setTimeout(() => {
+          document.getElementById("signature").classList.add("show");
+        }, 700);
+      }
+    }
+  </script>
+
+</body>
+  </html>
